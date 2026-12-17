@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Investment goal calculator | Future Edge Group</title>
+<style>
+body{margin:auto;max-width:60rem;padding:clamp(.9rem,4vw,3rem);background:#f3f8f4;color:#173c36;font:1rem/1.55 system-ui,sans-serif}h1{font:650 clamp(2rem,6vw,3.6rem)/1.1 Georgia,serif;letter-spacing:-.04em;margin:.45em 0}p{max-width:73ch}header{border-bottom:1px solid #b7ccc4;margin-bottom:1.5rem;padding-bottom:.65rem}header b{font-size:.78rem;letter-spacing:.11em}footer{margin-top:1.5rem;padding-top:.5rem;border-top:1px solid #b7ccc4}a{color:#075449}
+/*STYLES*/
+</style>
+<main>
+<header><b>FUTURE EDGE GROUP &nbsp; / &nbsp; OPEN SOURCE</b>
+<h1>Investment goal calculator</h1>
+<p>How much would you need to invest each month to reach a target net worth? Compare two paths from the same starting point. Change the fictional figures below. All amounts are in US dollars.</p></header>
+<div id="goal"><!--APP--></div>
+<footer>
+<p>We apply a fixed effective annual return in monthly steps before adding each deposit. Cash and debt stay flat. The goal plan uses the smallest monthly payment in whole cents that reaches your target before display rounding. Taxes, fees, inflation and fluctuating returns are excluded.</p>
+<p>Illustration only. Results depend on your assumptions. This file works offline and stores nothing. The CSV contains the numbers you enter. Keep it private.</p>
+<a href="https://github.com/TheFutureEdge/investment-goal-calculator">Source code and calculation method</a> · <a href="https://ipulseai.com/my-wealth#investment-goal-calculator">My Wealth on iPulse AI</a>
+</footer></main>
+<script type="module">
+/*LOGIC*/
+mountGoal(document.getElementById('goal'))
+</script>
+</html>

@@ -1,0 +1,60 @@
+.ig {
+  container-type: inline-size;
+  font: 400 1rem/1.46 system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  color: #163f38;
+  text-align: left;
+  color-scheme: light;
+  min-width: 0;
+}
+.ig *, .ig *::before { box-sizing: border-box; }
+.ig .ig-grid { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.1fr); gap: 1.4rem; align-items: center; }
+.ig .ig-fields { display: grid; min-width: 0; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .9rem .8rem; align-items: end; }
+.ig .ig-fields label { display: block; color: #21433c; font-size: .9rem; font-weight: 630; min-width: 0; }
+.ig .ig-control { display: flex; align-items: center; margin-top: .32rem; background: white; border-radius: .55rem; padding-left: .7rem; border: 1px solid #64857b; color: #47675f; }
+.ig .ig-control input { display: block; flex: 1; width: 100%; min-width: 0; color: #102f2b; text-align: left; background: transparent; border: none; font: 550 1rem/1.2 system-ui, sans-serif; box-shadow: none; padding: .7rem .42rem; }
+.ig .ig-control.ig-suffix { flex-direction: row-reverse; padding-right: .7rem; padding-left: .3rem; }
+.ig .ig-control:focus-within, .ig :is(summary,button,.ig-scroll):focus-visible { outline: 3px solid #096a56; outline-offset: 2px; }
+.ig .ig-control input:focus { outline: none; }
+.ig .ig-control:has([aria-invalid="true"]) { border: 2px solid #aa332a; }
+.ig .ig-grid .ig-panel {
+  display: flex; flex-direction: column; align-items: stretch; justify-content: center;
+  background: #0d3b34; color: #f4faf7; border-radius: 1rem;
+  padding: clamp(1rem, 3cqw, 1.6rem); margin: 0; min-width: 0; overflow-wrap: anywhere;
+  gap: 0; font-weight: 450; font-size: .97rem;
+}
+.ig .ig-grid .ig-panel strong { display: block; margin: .28rem 0; color: #caf69d; font: 650 clamp(1.95rem, 5cqw, 3rem)/1.1 system-ui, sans-serif; letter-spacing: -.046em; }
+.ig .ig-eyebrow { font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: #c0e2d7; font-size: .74rem; }
+.ig .ig-axis { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .35rem; margin-top: 1.3rem; font-size: .8rem; color: #c0e2d7; }
+.ig .ig-plot { display: block; width: 100%; height: auto; }
+.ig .ig-results { display: flex; flex-wrap: wrap; gap: .55rem 1.1rem; font-size: .84rem; }
+.ig .ig-results span { min-width: 0; flex: 1 1 7rem; }
+.ig .ig-results span::before { display: inline-block; content: ""; width: 1rem; border-top: 3px dashed #a6dfff; vertical-align: middle; margin-right: .4rem; }
+.ig .ig-results span + span::before { border-top: 3px solid #c4f4a1; }
+.ig .ig-results b { display: block; color: #fff; font-size: 1.14rem; }
+.ig .ig-alt { display: block; border-top: 1px solid #587a70; margin-top: 1rem; padding-top: .85rem; font-size: .9rem; }
+.ig .ig-buttons button, .ig .ig-review button {
+  font: 650 .92rem/1.35 system-ui, sans-serif; text-transform: none; background: #14584a;
+  color: #fff; border: 1px solid #14584a; min-height: 44px; padding: .65rem .95rem; border-radius: .55rem; cursor: pointer;
+}
+.ig .ig-buttons button { width: 100%; background: #fff; color: #14584a; }
+.ig .ig-buttons button:enabled:hover, .ig .ig-review button:enabled:hover { background: #0b3b33; color: #fff; }
+.ig .ig-review button:disabled { opacity: .65; cursor: default; }
+.ig .ig-review { display: flex; align-items: start; flex-wrap: wrap; gap: .75rem 1rem; margin-top: 1rem; }
+.ig .ig-review details { flex: 1 1 13rem; margin: 0; min-width: 0; }
+.ig .ig-review details[open] { flex-basis: 100%; }
+.ig .ig-review summary { color: #095647; cursor: pointer; font-size: .97rem; font-weight: 650; padding: .65rem 0; min-height: 44px; }
+.ig .ig-scroll { overflow-x: auto; max-height: 19rem; }
+.ig .ig-scroll table { border-collapse: collapse; width: 100%; font-size: .9rem; color: #163f38; background: #fff; }
+.ig .ig-scroll caption { color: #27483f; text-align: left; padding: .3rem 0; }
+.ig .ig-scroll :is(th,td) { padding: .56rem; border-bottom: 1px solid #ccdeda; text-align: right; }
+.ig .ig-scroll th:first-child { text-align: left; }
+.ig .ig-scroll thead th { background: #dbeee7; position: sticky; top: 0; }
+.ig .ig-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@container (max-width: 42rem) {
+  .ig .ig-grid { grid-template-columns: minmax(0,1fr); gap: 1rem; }
+}
+@container (max-width: 19rem) {
+  .ig .ig-fields { grid-template-columns: minmax(0,1fr); gap: .55rem; }
+  .ig .ig-buttons button, .ig .ig-review button { width: 100%; }
+}

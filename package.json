@@ -1,0 +1,37 @@
+{
+  "name": "@thefutureedge/investment-goal-calculator",
+  "version": "1.0.0",
+  "description": "Exact minimum monthly contributions, annual net worth comparisons and a private offline goal calculator.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./index.js",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./index.js"
+    },
+    "./widget": {
+      "types": "./widget.d.ts",
+      "import": "./widget.js"
+    },
+    "./widget.css": "./widget.css"
+  },
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "widget.js",
+    "widget.d.ts",
+    "widget.css",
+    "demo.html",
+    "SECURITY.md"
+  ],
+  "scripts": {
+    "build": "node build.js",
+    "test": "node --test test.js && node build.js --check"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TheFutureEdge/investment-goal-calculator.git"
+  }
+}

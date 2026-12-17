@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Investment goal calculator | Future Edge Group</title>
+<style>
+body{margin:auto;max-width:60rem;padding:clamp(.9rem,4vw,3rem);background:#f3f8f4;color:#173c36;font:1rem/1.55 system-ui,sans-serif}h1{font:650 clamp(2rem,6vw,3.6rem)/1.1 Georgia,serif;letter-spacing:-.04em;margin:.45em 0}p{max-width:73ch}header{border-bottom:1px solid #b7ccc4;margin-bottom:1.5rem;padding-bottom:.65rem}header b{font-size:.78rem;letter-spacing:.11em}footer{margin-top:1.5rem;padding-top:.5rem;border-top:1px solid #b7ccc4}a{color:#075449}
+.ig {
+  container-type: inline-size;
+  font: 400 1rem/1.46 system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  color: #163f38;
+  text-align: left;
+  color-scheme: light;
+  min-width: 0;
+}
+.ig *, .ig *::before { box-sizing: border-box; }
+.ig .ig-grid { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.1fr); gap: 1.4rem; align-items: center; }
+.ig .ig-fields { display: grid; min-width: 0; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .9rem .8rem; align-items: end; }
+.ig .ig-fields label { display: block; color: #21433c; font-size: .9rem; font-weight: 630; min-width: 0; }
+.ig .ig-control { display: flex; align-items: center; margin-top: .32rem; background: white; border-radius: .55rem; padding-left: .7rem; border: 1px solid #64857b; color: #47675f; }
+.ig .ig-control input { display: block; flex: 1; width: 100%; min-width: 0; color: #102f2b; text-align: left; background: transparent; border: none; font: 550 1rem/1.2 system-ui, sans-serif; box-shadow: none; padding: .7rem .42rem; }
+.ig .ig-control.ig-suffix { flex-direction: row-reverse; padding-right: .7rem; padding-left: .3rem; }
+.ig .ig-control:focus-within, .ig :is(summary,button,.ig-scroll):focus-visible { outline: 3px solid #096a56; outline-offset: 2px; }
+.ig .ig-control input:focus { outline: none; }
+.ig .ig-control:has([aria-invalid="true"]) { border: 2px solid #aa332a; }
+.ig .ig-grid .ig-panel {
+  display: flex; flex-direction: column; align-items: stretch; justify-content: center;
+  background: #0d3b34; color: #f4faf7; border-radius: 1rem;
+  padding: clamp(1rem, 3cqw, 1.6rem); margin: 0; min-width: 0; overflow-wrap: anywhere;
+  gap: 0; font-weight: 450; font-size: .97rem;
+}
+.ig .ig-grid .ig-panel strong { display: block; margin: .28rem 0; color: #caf69d; font: 650 clamp(1.95rem, 5cqw, 3rem)/1.1 system-ui, sans-serif; letter-spacing: -.046em; }
+.ig .ig-eyebrow { font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: #c0e2d7; font-size: .74rem; }
+.ig .ig-axis { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .35rem; margin-top: 1.3rem; font-size: .8rem; color: #c0e2d7; }
+.ig .ig-plot { display: block; width: 100%; height: auto; }
+.ig .ig-results { display: flex; flex-wrap: wrap; gap: .55rem 1.1rem; font-size: .84rem; }
+.ig .ig-results span { min-width: 0; flex: 1 1 7rem; }
+.ig .ig-results span::before { display: inline-block; content: ""; width: 1rem; border-top: 3px dashed #a6dfff; vertical-align: middle; margin-right: .4rem; }
+.ig .ig-results span + span::before { border-top: 3px solid #c4f4a1; }
+.ig .ig-results b { display: block; color: #fff; font-size: 1.14rem; }
+.ig .ig-alt { display: block; border-top: 1px solid #587a70; margin-top: 1rem; padding-top: .85rem; font-size: .9rem; }
+.ig .ig-buttons button, .ig .ig-review button {
+  font: 650 .92rem/1.35 system-ui, sans-serif; text-transform: none; background: #14584a;
+  color: #fff; border: 1px solid #14584a; min-height: 44px; padding: .65rem .95rem; border-radius: .55rem; cursor: pointer;
+}
+.ig .ig-buttons button { width: 100%; background: #fff; color: #14584a; }
+.ig .ig-buttons button:enabled:hover, .ig .ig-review button:enabled:hover { background: #0b3b33; color: #fff; }
+.ig .ig-review button:disabled { opacity: .65; cursor: default; }
+.ig .ig-review { display: flex; align-items: start; flex-wrap: wrap; gap: .75rem 1rem; margin-top: 1rem; }
+.ig .ig-review details { flex: 1 1 13rem; margin: 0; min-width: 0; }
+.ig .ig-review details[open] { flex-basis: 100%; }
+.ig .ig-review summary { color: #095647; cursor: pointer; font-size: .97rem; font-weight: 650; padding: .65rem 0; min-height: 44px; }
+.ig .ig-scroll { overflow-x: auto; max-height: 19rem; }
+.ig .ig-scroll table { border-collapse: collapse; width: 100%; font-size: .9rem; color: #163f38; background: #fff; }
+.ig .ig-scroll caption { color: #27483f; text-align: left; padding: .3rem 0; }
+.ig .ig-scroll :is(th,td) { padding: .56rem; border-bottom: 1px solid #ccdeda; text-align: right; }
+.ig .ig-scroll th:first-child { text-align: left; }
+.ig .ig-scroll thead th { background: #dbeee7; position: sticky; top: 0; }
+.ig .ig-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@container (max-width: 42rem) {
+  .ig .ig-grid { grid-template-columns: minmax(0,1fr); gap: 1rem; }
+}
+@container (max-width: 19rem) {
+  .ig .ig-fields { grid-template-columns: minmax(0,1fr); gap: .55rem; }
+  .ig .ig-buttons button, .ig .ig-review button { width: 100%; }
+}
+
+</style>
+<main>
+<header><b>FUTURE EDGE GROUP &nbsp; / &nbsp; OPEN SOURCE</b>
+<h1>Investment goal calculator</h1>
+<p>How much would you need to invest each month to reach a target net worth? Compare two paths from the same starting point. Change the fictional figures below. All amounts are in US dollars.</p></header>
+<div id="goal"><div class="ig" data-clarity-mask="true"><div class="ig-grid"><div class="ig-fields"><label>Target net worth<span class="ig-control"><span aria-hidden="true">$</span><input aria-label="Target net worth" required autocomplete="off" data-ig="goal" type="number" min="0" max="1000000000000" step="0.01" value="100000"></span></label><label>Years<span class="ig-control ig-suffix"><span aria-hidden="true">yr</span><input aria-label="Years" required autocomplete="off" data-ig="years" type="number" min="1" max="50" step="1" value="5"></span></label><label>Investments<span class="ig-control"><span aria-hidden="true">$</span><input aria-label="Investments" required autocomplete="off" data-ig="invested" type="number" min="0" max="1000000000000" step="0.01" value="50000"></span></label><label>Invested monthly<span class="ig-control"><span aria-hidden="true">$</span><input aria-label="Invested monthly" required autocomplete="off" data-ig="monthly" type="number" min="0" max="1000000000000" step="0.01" value="500"></span></label><label>Cash<span class="ig-control"><span aria-hidden="true">$</span><input aria-label="Cash" required autocomplete="off" data-ig="cash" type="number" min="0" max="1000000000000" step="0.01" value="10000"></span></label><label>Debt owed<span class="ig-control"><span aria-hidden="true">$</span><input aria-label="Debt owed" required autocomplete="off" data-ig="debt" type="number" min="0" max="1000000000000" step="0.01" value="20000"></span></label><label>Annual return<span class="ig-control ig-suffix"><span aria-hidden="true">%</span><input aria-label="Annual return" required autocomplete="off" data-ig="rate" type="number" min="-100" max="100" step="0.01" value="0"></span></label><div class="ig-buttons"><button type="button" data-ig-reset>Reset example</button></div></div><output class="ig-panel" aria-live="off"><span class="ig-eyebrow">Monthly amount needed</span><strong data-ig-required>$1,000</strong><span class="ig-message">Add $500 a month to the current $500.</span><span class="ig-axis"><span>Today · $40,000</span><span>Year 5 · Target $100,000</span></span><svg class="ig-plot" viewBox="-6 0 382 138" aria-hidden="true" focusable="false" fill="none"><path d="M0 14h370 M0 68h370 M0 123h370" stroke="#3a665f" /><path d="M0 14.00h370" stroke="#fef9dd" stroke-dasharray="2 5"/><polygon points="0,123 0.00,123.00 74.00,101.20 148.00,79.40 222.00,57.60 296.00,35.80 370.00,14.00 370,123" fill="#bbef9e" fill-opacity=".09"/><polyline points="0.00,123.00 74.00,101.20 148.00,79.40 222.00,57.60 296.00,35.80 370.00,14.00" stroke="#c4f4a1" stroke-width="3.5" stroke-linejoin="round"/><polyline points="0.00,123.00 74.00,112.10 148.00,101.20 222.00,90.30 296.00,79.40 370.00,68.50" stroke="#a6dfff" stroke-dasharray="7 4" stroke-width="3" stroke-linejoin="round"/><circle cx="370" cy="14.00" r="4.5" fill="#c4f4a1"/><circle cx="370" cy="68.50" r="3.5" fill="#a6dfff"/></svg><span class="ig-results"><span>Current plan<b data-ig-current>$70,000</b></span><span>Goal plan<b data-ig-planned>$100,000</b></span></span><span class="ig-alt">Over 6 years, the monthly amount would be <b>$833.34</b>.</span></output></div><span class="ig-sr" role="status" aria-atomic="true"></span><div class="ig-review"><details><summary>Yearly balances</summary><div class="ig-scroll" tabindex="0" role="region" aria-label="Annual balances in US dollars"><table><caption>Net worth at each year end (USD)</caption><thead><tr><th scope="col">Year</th><th scope="col">Current plan</th><th scope="col">Goal plan</th></tr></thead><tbody><tr><th scope="row">Today</th><td>$40,000</td><td>$40,000</td></tr><tr><th scope="row">1</th><td>$46,000</td><td>$52,000</td></tr><tr><th scope="row">2</th><td>$52,000</td><td>$64,000</td></tr><tr><th scope="row">3</th><td>$58,000</td><td>$76,000</td></tr><tr><th scope="row">4</th><td>$64,000</td><td>$88,000</td></tr><tr><th scope="row">5</th><td>$70,000</td><td>$100,000</td></tr></tbody></table></div></details><button type="button" data-ig-save>Download CSV</button></div><noscript>Turn on JavaScript to change these numbers or save the schedule.</noscript></div></div>
+<footer>
+<p>We apply a fixed effective annual return in monthly steps before adding each deposit. Cash and debt stay flat. The goal plan uses the smallest monthly payment in whole cents that reaches your target before display rounding. Taxes, fees, inflation and fluctuating returns are excluded.</p>
+<p>Illustration only. Results depend on your assumptions. This file works offline and stores nothing. The CSV contains the numbers you enter. Keep it private.</p>
+<a href="https://github.com/TheFutureEdge/investment-goal-calculator">Source code and calculation method</a> · <a href="https://ipulseai.com/my-wealth#investment-goal-calculator">My Wealth on iPulse AI</a>
+</footer></main>
+<script type="module">
+// All money in integer cents. A basis point is 0.01 percentage points.
+const limit = 100_000_000_000_000
+const maxBalance = 1_000_000_000_000_000
+const base = 10000n
+
+function whole(value, min, max, label) {
+  if (!Number.isSafeInteger(value) || value < min || value > max) {
+    throw new RangeError(label + ' is outside the supported range.')
+  }
+  return value
+}
+
+// Find the first true integer. Floating point only supplies a starting guess.
+// Both sides of the boundary are checked before accepting any result.
+function firstTrue(min, max, guess, passes) {
+  let lo = min
+  let hi = max
+  const k = Math.min(max, Math.max(min, Math.trunc(guess)))
+  if (passes(k)) {
+    if (k === min || !passes(k - 1)) return k
+    hi = k - 1
+  } else {
+    if (k === max) throw new RangeError('Balance is too large. Reduce the return, amount or years.')
+    if (passes(k + 1)) return k + 1
+    lo = k + 2
+  }
+  while (lo < hi) {
+    const mid = lo + Math.floor((hi - lo) / 2)
+    if (passes(mid)) hi = mid
+    else lo = mid + 1
+  }
+  if (lo > max || !passes(lo)) throw new RangeError('Balance is too large. Reduce the return, amount or years.')
+  return lo
+}
+
+// A = 1 + annual rate, u = A^(1/12), n/d = A^years.
+// End value = fixed + invested*n/d + payment*(n/d - 1)/(u - 1).
+// Compare against a threshold in half cents without approximating u.
+// At negative rates the inequality reverses. Do not raise a negative
+// threshold to an even power. At -100% only the last deposit survives.
+function horizon(p, years) {
+  const fixed = p.cash - p.debt
+  const a = base + BigInt(p.rateBps)
+  const n = a ** BigInt(years)
+  const d = base ** BigInt(years)
+  const start = BigInt(fixed) * d + BigInt(p.invested) * n
+  const delta = n - d
+  const log = Math.log1p(p.rateBps / 10000)
+  const factor = !p.rateBps ? years * 12 : Math.expm1(log * years) / Math.expm1(log / 12)
+  const end = fixed + p.invested * (1 + p.rateBps / 10000) ** years
+
+  function reaches(cents, threshold) {
+    const gap = BigInt(threshold) * d - 2n * start
+    if (gap <= 0n) return true
+    const twice = 2n * BigInt(cents)
+    if (!delta) return twice * BigInt(12 * years) * d >= gap
+    const bound = gap + twice * delta
+    if (bound <= 0n) return true
+    const left = base * bound ** 12n
+    const right = a * gap ** 12n
+    return delta > 0n ? left >= right : left <= right
+  }
+
+  return {
+    minimum: () => firstTrue(0, p.goal + p.debt,
+      Math.ceil((p.goal - end) / factor), c => reaches(c, p.goal * 2)),
+    meets: c => reaches(c, p.goal * 2),
+    // Report only. Round to nearest cent with ties toward positive infinity.
+    balance: c => firstTrue(-p.debt, maxBalance, Math.round(end + factor * c),
+      amount => !reaches(c, amount * 2 + 1)),
+  }
+}
+
+function investmentGoal(input) {
+  const p = {}
+  for (const name of ['invested', 'cash', 'debt', 'monthly', 'goal']) {
+    p[name] = whole(input[name], 0, limit, name)
+  }
+  p.years = whole(input.years, 1, 50, 'Years')
+  p.rateBps = whole(input.rateBps, -10000, 10000, 'Annual return')
+  const last = horizon(p, p.years)
+  const required = last.minimum()
+  const start = p.invested + p.cash - p.debt
+  const rows = [{ year: 0, current: start, planned: start }]
+  for (let year = 1; year <= p.years; year++) {
+    const at = year === p.years ? last : horizon(p, year)
+    rows.push({ year, current: at.balance(p.monthly), planned: at.balance(required) })
+  }
+  const alternativeYears = p.years === 50 ? 49 : p.years + 1
+  return {
+    ...p, required, extra: Math.max(0, required - p.monthly),
+    onTrack: last.meets(p.monthly), rows, alternativeYears,
+    alternative: horizon(p, alternativeYears).minimum(),
+  }
+}
+
+// Parse displayed dollar amounts or percentage points without binary rounding.
+function hundredths(value, label, signed = false) {
+  const text = String(value).trim()
+  if (!/^-?(?:\d+(?:\.\d{0,2})?|\.\d{1,2})$/.test(text) || (!signed && text.startsWith('-'))) {
+    throw new RangeError('Check ' + label + '. Use up to two decimal places.')
+  }
+  const [amount, fraction = ''] = text.replace(/^-/, '').split('.')
+  return (text.startsWith('-') ? -1 : 1) * Number(amount + fraction.padEnd(2, '0'))
+}
+
+function fromFields(fields) {
+  return investmentGoal({
+    invested: hundredths(fields.invested, 'investments'),
+    cash: hundredths(fields.cash, 'cash'),
+    debt: hundredths(fields.debt, 'debt'),
+    monthly: hundredths(fields.monthly, 'monthly contribution'),
+    rateBps: hundredths(fields.rate, 'annual return', true),
+    years: Number(fields.years),
+    goal: hundredths(fields.goal, 'target net worth'),
+  })
+}
+
+function goalCsv(plan) {
+  const decimal = cents => (cents / 100).toFixed(2)
+  const rows = plan.rows.map(row => [row.year, ...[
+    plan.goal, plan.invested, plan.cash, plan.debt, plan.rateBps, plan.monthly, plan.required,
+    row.current, row.planned,
+  ].map(decimal)].join(','))
+  return ['year,target_usd,initial_investments_usd,cash_usd,debt_usd,annual_return_pct,current_monthly_usd,required_monthly_usd,current_net_worth_usd,goal_plan_net_worth_usd',
+    ...rows, ''].join('\r\n')
+}
+
+
+
+const example = { invested: '50000', cash: '10000', debt: '20000', monthly: '500', rate: '0', years: '5', goal: '100000' }
+const inputs = [
+  ['goal','Target net worth','$'], ['years','Years','yr'],
+  ['invested','Investments','$'], ['monthly','Invested monthly','$'],
+  ['cash','Cash','$'], ['debt','Debt owed','$'], ['rate','Annual return','%'],
+]
+const dollars = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 0, maximumFractionDigits: 2 })
+const money = n => dollars.format(n / 100)
+const yearsText = years => years + (years === 1 ? ' year' : ' years')
+
+function chart(plan) {
+  const rows = plan.rows
+  const values = rows.flatMap(r => [r.planned, r.current])
+  const bottom = Math.min(...values, plan.goal)
+  const top = Math.max(...values, plan.goal)
+  const y = value => (123 - 109 * (value - bottom) / (top - bottom || 1)).toFixed(2)
+  const line = key => rows.map((r, i) => (i * 370 / plan.years).toFixed(2) + ',' + y(r[key])).join(' ')
+  return '<svg class="ig-plot" viewBox="-6 0 382 138" aria-hidden="true" focusable="false" fill="none">' +
+    '<path d="M0 14h370 M0 68h370 M0 123h370" stroke="#3a665f" />' +
+    '<path d="M0 ' + y(plan.goal) + 'h370" stroke="#fef9dd" stroke-dasharray="2 5"/>' +
+    '<polygon points="0,123 ' + line('planned') + ' 370,123" fill="#bbef9e" fill-opacity=".09"/>' +
+    '<polyline points="' + line('planned') + '" stroke="#c4f4a1" stroke-width="3.5" stroke-linejoin="round"/>' +
+    '<polyline points="' + line('current') + '" stroke="#a6dfff" stroke-dasharray="7 4" stroke-width="3" stroke-linejoin="round"/>' +
+    '<circle cx="370" cy="' + y(rows.at(-1).planned) + '" r="4.5" fill="#c4f4a1"/>' +
+    '<circle cx="370" cy="' + y(rows.at(-1).current) + '" r="3.5" fill="#a6dfff"/></svg>'
+}
+
+function result(plan) {
+  const end = plan.rows.at(-1)
+  const summary = plan.required === 0 ? 'This scenario reaches the target without new deposits.'
+    : plan.onTrack ? 'Your current monthly amount covers the target in this scenario.'
+      : 'Add ' + money(plan.extra) + ' a month to the current ' + money(plan.monthly) + '.'
+  const same = end.current === plan.goal && !plan.onTrack
+  return {
+    message: money(plan.required) + ' needed per month. ' + summary,
+    panel: '<span class="ig-eyebrow">Monthly amount needed</span><strong data-ig-required>' + money(plan.required) +
+      '</strong><span class="ig-message">' + summary + (same ? ' The rounded balance hides a shortfall of less than one cent.' : '') + '</span>' +
+      '<span class="ig-axis"><span>Today · ' + money(plan.rows[0].current) + '</span><span>Year ' + plan.years + ' · Target ' + money(plan.goal) + '</span></span>' +
+      chart(plan) + '<span class="ig-results"><span>Current plan<b data-ig-current>' + money(end.current) +
+      '</b></span><span>Goal plan<b data-ig-planned>' + money(end.planned) + '</b></span></span>' +
+      '<span class="ig-alt">Over ' + yearsText(plan.alternativeYears) + ', the monthly amount would be <b>' + money(plan.alternative) + '</b>.</span>',
+    table: plan.rows.map(r => '<tr><th scope="row">' + (r.year || 'Today') + '</th><td>' +
+      money(r.current) + '</td><td>' + money(r.planned) + '</td></tr>').join(''),
+  }
+}
+
+// Only bundled static inputs and model-produced numbers appear in HTML.
+function renderGoal() {
+  const first = result(fromFields(example))
+  const controls = inputs.map(([key, label, unit]) => {
+    const low = key === 'rate' ? -100 : key === 'years' ? 1 : 0
+    const high = key === 'rate' ? 100 : key === 'years' ? 50 : 1e12
+    return '<label>' + label + '<span class="ig-control' + (unit === '$' ? '' : ' ig-suffix') + '"><span aria-hidden="true">' + unit + '</span>' +
+      '<input aria-label="' + label + '" required autocomplete="off" data-ig="' + key + '" type="number" min="' + low +
+      '" max="' + high + '" step="' + (key === 'years' ? 1 : 0.01) + '" value="' + example[key] + '"></span></label>'
+  }).join('')
+  return '<div class="ig" data-clarity-mask="true">' +
+    '<div class="ig-grid"><div class="ig-fields">' + controls +
+    '<div class="ig-buttons"><button type="button" data-ig-reset>Reset example</button></div></div>' +
+    '<output class="ig-panel" aria-live="off">' + first.panel + '</output></div>' +
+    '<span class="ig-sr" role="status" aria-atomic="true"></span>' +
+    '<div class="ig-review"><details><summary>Yearly balances</summary>' +
+    '<div class="ig-scroll" tabindex="0" role="region" aria-label="Annual balances in US dollars"><table><caption>Net worth at each year end (USD)</caption>' +
+    '<thead><tr><th scope="col">Year</th><th scope="col">Current plan</th><th scope="col">Goal plan</th></tr></thead><tbody>' +
+    first.table + '</tbody></table></div></details>' +
+    '<button type="button" data-ig-save>Download CSV</button></div>' +
+    '<noscript>Turn on JavaScript to change these numbers or save the schedule.</noscript></div>'
+}
+
+function mountGoal(root) {
+  const panel = root.querySelector('output')
+  const status = root.querySelector('[role="status"]')
+  const table = root.querySelector('tbody')
+  const save = root.querySelector('[data-ig-save]')
+  const reset = root.querySelector('[data-ig-reset]')
+  const details = root.querySelector('details')
+  const controls = Array.from(root.querySelectorAll('input[data-ig]'))
+  let plan
+  function refresh() {
+    const invalid = controls.find(el => !el.validity.valid || !el.value.trim())
+    for (const el of controls) el.setAttribute('aria-invalid', String(!el.validity.valid || !el.value.trim()))
+    try {
+      if (invalid) {
+        const hint = invalid.step === '1' ? 'Enter a whole number from 1 to 50.'
+          : 'Enter a number from ' + invalid.min + ' to ' + invalid.max + ' with up to two decimal places.'
+        throw new RangeError('Check ' + invalid.getAttribute('aria-label').toLowerCase() + '. ' + hint)
+      }
+      plan = fromFields(Object.fromEntries(controls.map(el => [el.dataset.ig, el.value])))
+      const rendered = result(plan)
+      panel.innerHTML = rendered.panel
+      table.innerHTML = rendered.table
+      status.textContent = rendered.message
+    } catch (err) {
+      if (!(err instanceof RangeError)) throw err
+      plan = null
+      panel.textContent = status.textContent = err.message
+      table.textContent = ''
+    }
+    details.hidden = !plan
+    save.disabled = !plan
+  }
+  function restore() {
+    for (const el of controls) el.value = example[el.dataset.ig]
+    refresh()
+  }
+  function download() {
+    if (!plan) return
+    const link = document.createElement('a')
+    link.href = URL.createObjectURL(new Blob([goalCsv(plan)], { type: 'text/csv;charset=utf-8' }))
+    link.download = 'investment-goal.csv'
+    link.click()
+    setTimeout(() => URL.revokeObjectURL(link.href), 1000)
+  }
+  root.addEventListener('input', refresh)
+  save.addEventListener('click', download)
+  reset.addEventListener('click', restore)
+  refresh()
+  return () => {
+    root.removeEventListener('input', refresh)
+    save.removeEventListener('click', download)
+    reset.removeEventListener('click', restore)
+  }
+}
+
+mountGoal(document.getElementById('goal'))
+</script>
+</html>
