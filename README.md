@@ -1,5 +1,7 @@
 # Investment Goal Calculator
 
+[Use the calculator on iPulse AI](https://ipulseai.com/tools/investment-goal-calculator)
+
 Compute the smallest monthly contribution that reaches a target net worth.
 Compare an existing plan with the required amount and a different time horizon.
 Includes a standalone browser calculator, annual balances, a CSV export and
