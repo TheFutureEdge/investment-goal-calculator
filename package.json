@@ -1,6 +1,6 @@
 {
   "name": "@thefutureedge/investment-goal-calculator",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Exact minimum monthly contributions, annual net worth comparisons and a private offline goal calculator.",
   "license": "MIT",
   "type": "module",

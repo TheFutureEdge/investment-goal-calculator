@@ -66,6 +66,14 @@ body{margin:auto;max-width:60rem;padding:clamp(.9rem,4vw,3rem);background:#f3f8f
   .ig .ig-fields { grid-template-columns: minmax(0,1fr); gap: .55rem; }
   .ig .ig-buttons button, .ig .ig-review button { width: 100%; }
 }
+.plan-compare{display:block;min-width:0;max-width:100%;margin:16px 0;padding:15px;background:#f0f6f5;color:#153f39;border:1px solid #ccdfda;border-radius:16px;text-align:left;font:normal 14px/1.45 system-ui,sans-serif;overflow-wrap:anywhere;box-sizing:border-box;font-variant-numeric:tabular-nums}
+.plan-compare button[type=button]{display:inline-flex;align-items:center;justify-content:center;cursor:pointer;min-height:44px;border:1px solid #11564b;background:#11564b;color:white;font:600 14px/1.3 system-ui,sans-serif;padding:9px 14px;border-radius:10px}
+.plan-compare button:focus-visible{outline:3px solid #cf770d;outline-offset:3px}
+.plan-compare p{display:block;margin:10px 0 0;font:normal 14px/1.45 system-ui,sans-serif;color:#375959}
+.plan-compare .plan-values{display:grid;grid-template-columns:1fr 1fr 1.1fr;align-items:stretch;text-align:right;margin:12px 0 0;gap:0}
+.plan-compare .plan-values>*{display:block;min-width:0;margin:0;padding:8px 3px;border-top:1px solid #cededb;color:#153f39;font-size:13px;line-height:1.35}
+.plan-compare .plan-values>:nth-child(3n+1){text-align:left}
+.plan-compare .plan-values small{display:block;color:#34675e;font-weight:500;font-size:12px}
 
 </style>
 <main>
@@ -206,6 +214,22 @@ function goalCsv(plan) {
   return ['year,target_usd,initial_investments_usd,cash_usd,debt_usd,annual_return_pct,current_monthly_usd,required_monthly_usd,current_net_worth_usd,goal_plan_net_worth_usd',
     ...rows, ''].join('\r\n')
 }
+// Turn the exact model output into comparable metrics without parsing display text.
+function scenarioChanges(current, pinned) {
+  function values(r) {
+    return [
+      ['Required monthly', r.required / 100, '$'],
+      ['Extra per month', r.extra / 100, '$'],
+      ['Final net worth at current pace', r.rows.at(-1).current / 100, '$']
+    ]
+  }
+  const saved = pinned ? values(pinned) : []
+  return values(current).map(([label, value, unit], i) => {
+    const before = saved[i]?.[1] ?? null
+    const change = before === null || value === null ? null : value - before
+    return { label, unit, before, value, change }
+  })
+}
 
 
 
@@ -279,6 +303,7 @@ function renderGoal() {
 }
 
 function mountGoal(root) {
+  const compare = createComparison()
   const panel = root.querySelector('output')
   const status = root.querySelector('[role="status"]')
   const table = root.querySelector('tbody')
@@ -299,6 +324,7 @@ function mountGoal(root) {
       plan = fromFields(Object.fromEntries(controls.map(el => [el.dataset.ig, el.value])))
       const rendered = result(plan)
       panel.innerHTML = rendered.panel
+      compare(panel, plan)
       table.innerHTML = rendered.table
       status.textContent = rendered.message
     } catch (err) {
@@ -330,6 +356,69 @@ function mountGoal(root) {
     root.removeEventListener('input', refresh)
     save.removeEventListener('click', download)
     reset.removeEventListener('click', restore)
+  }
+}
+
+// Scoped to one mount. Only model results are retained, never raw fields or storage.
+function createComparison() {
+  let pinned
+  const format = (value, unit) => {
+    if (value === null) return 'Not reached'
+    const n = Math.abs(value) < 0.005 ? 0 : value
+    return unit === '$' ? n.toLocaleString('en-US', {style:'currency', currency:'USD'})
+      : n.toLocaleString('en-US',{maximumFractionDigits:2}) + (unit === '%' ? '%' : ' ' + unit)
+  }
+  return function show(container, current, context = '') {
+    const slot = document.createElement('section')
+    slot.className = 'plan-compare'
+    slot.setAttribute('aria-label','Compare scenarios')
+    function draw() {
+      const rows = scenarioChanges(current, pinned?.result)
+      slot.replaceChildren()
+      const button = document.createElement('button')
+      button.type = 'button'
+      button.textContent = pinned ? 'Clear comparison' : 'Pin these results'
+      button.onclick = event => {
+        event.stopPropagation()
+        pinned = pinned ? undefined : { result:current, context }
+        draw()
+        slot.querySelector('button').focus({preventScroll:true})
+      }
+      slot.append(button)
+      const note = document.createElement('p')
+      note.textContent = pinned ? 'Change the inputs to compare against the pinned results in this tab.' : 'Move the deadline or change the assumed return to compare monthly deposits.'
+      slot.append(note)
+      if (!pinned) return
+      const grid = document.createElement('div')
+      grid.className = 'plan-values'
+      function cell(value, tag = 'span') {
+        const el = document.createElement(tag)
+        el.textContent = value
+        grid.append(el)
+      }
+      cell('Measure','b')
+      cell('Pinned' + (pinned.context ? ' · '+pinned.context : ''),'b')
+      cell('Now' + (context ? ' · '+context : ''),'b')
+      for (const row of rows) {
+        cell(row.label)
+        cell(format(row.before,row.unit))
+        const delta = row.change
+        const label = delta === null ? '' : (delta >= 0.005 ? '+' : '') + format(delta, row.unit === '%' ? 'pp' : row.unit)
+        cell(format(row.value,row.unit),'b')
+        if (label) {
+          const change = document.createElement('small')
+          change.textContent = label
+          grid.lastChild.append(change)
+        }
+      }
+      slot.append(grid)
+      note.textContent = 'Changes below each current value are relative to pinned results.' +
+        (rows.some(row=>row.unit === '%' || row.unit === 'pp') ? ' pp means percentage points.' : '')
+    }
+    draw()
+    const first = container.firstElementChild
+    if (first) first.after(slot)
+    else container.append(slot)
   }
 }
 

@@ -19,3 +19,6 @@ export type Fields = Record<'invested' | 'cash' | 'debt' | 'monthly' | 'goal' | 
 export function investmentGoal(input: Inputs): Plan
 export function fromFields(fields: Fields): Plan
 export function goalCsv(plan: Plan): string
+export function scenarioChanges(current: Plan, pinned?: Plan): Array<{
+  label: string; unit: string; before: number | null; value: number | null; change: number | null
+}>

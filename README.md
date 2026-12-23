@@ -5,10 +5,20 @@ Compare an existing plan with the required amount and a different time horizon.
 Includes a standalone browser calculator, annual balances, a CSV export and
 TypeScript declarations. No third-party runtime dependencies.
 
-[Offline demo](https://github.com/TheFutureEdge/investment-goal-calculator/releases/download/v1.0.0/demo.html) · [My Wealth on iPulse AI](https://ipulseai.com/my-wealth#investment-goal-calculator) · [Release](https://github.com/TheFutureEdge/investment-goal-calculator/releases/tag/v1.0.0)
+[Offline demo](https://github.com/TheFutureEdge/investment-goal-calculator/releases/download/v1.1.0/demo.html) · [My Wealth on iPulse AI](https://ipulseai.com/my-wealth#investment-goal-calculator) · [Release](https://github.com/TheFutureEdge/investment-goal-calculator/releases/tag/v1.0.0)
 
 Download the HTML and open it in a modern browser. Your figures stay in that
 tab. The optional CSV includes the amounts you entered. Treat it as private.
+
+## Compare two scenarios
+
+Select **Pin these results** and edit your assumptions. Move the deadline or change the assumed return to compare monthly deposits.
+The comparison stays in memory until you clear it or leave the calculator.
+The download still describes the current plan. The module also exports
+`scenarioChanges(current, pinned)` for comparing two calculation results.
+It returns the value, the previous figure and the signed change. A missing
+checkpoint has no numeric change. Dollar amounts use dollars even when
+the underlying model represents a value in cents.
 
 ## A five-year goal
 
@@ -24,7 +34,7 @@ Use the release archive directly with a package manager. Alternatively,
 clone this repository and import the module from disk.
 
 ```sh
-npm install https://github.com/TheFutureEdge/investment-goal-calculator/releases/download/v1.0.0/thefutureedge-investment-goal-calculator-1.0.0.tgz
+npm install https://github.com/TheFutureEdge/investment-goal-calculator/releases/download/v1.1.0/thefutureedge-investment-goal-calculator-1.1.0.tgz
 ```
 
 ```js
