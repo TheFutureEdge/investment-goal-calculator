@@ -125,3 +125,19 @@ export function goalCsv(plan) {
   return ['year,target_usd,initial_investments_usd,cash_usd,debt_usd,annual_return_pct,current_monthly_usd,required_monthly_usd,current_net_worth_usd,goal_plan_net_worth_usd',
     ...rows, ''].join('\r\n')
 }
+// Turn the exact model output into comparable metrics without parsing display text.
+export function scenarioChanges(current, pinned) {
+  function values(r) {
+    return [
+      ['Required monthly', r.required / 100, '$'],
+      ['Extra per month', r.extra / 100, '$'],
+      ['Final net worth at current pace', r.rows.at(-1).current / 100, '$']
+    ]
+  }
+  const saved = pinned ? values(pinned) : []
+  return values(current).map(([label, value, unit], i) => {
+    const before = saved[i]?.[1] ?? null
+    const change = before === null || value === null ? null : value - before
+    return { label, unit, before, value, change }
+  })
+}
